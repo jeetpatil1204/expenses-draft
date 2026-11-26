@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c32">
+    <title>Expenses Draft</title>
+    <link rel="stylesheet" href="style.css">
+ 
+<!-- PWA Configuration -->
+
+<link rel="manifest" href="manifest.json">
+
+
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="apple-mobile-web-app-title" content="Expenses Draft">
+  
+</head>
+
+<body>
+
+    <header>
+        <h1>Expenses Draft</h1>
+        <p>Your Personal Expense Manager</p>
+    </header>
+
+    <div class="filters">
+        <button data-period="all">All</button>
+        <button data-period="day">Day</button>
+        <button data-period="month">Month</button>
+        <button data-period="year">Year</button>
+    </div>
+
+    <div class="balance">
+        <p>Net Balance</p>
+        <h2 id="balance">₹0.00</h2>
+
+        <div class="summary">
+            <div>
+                <p>Total Credited</p>
+                <h3 id="income">₹0.00</h3>
+            </div>
+
+            <div>
+                <p>Total Debited</p>
+                <h3 id="expense">₹0.00</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button id="addIncome">+ Add Income</button>
+        <button id="addExpense">- Add Expense</button>
+    </div>
+
+    <section>
+        <h2>Transactions</h2>
+        <div id="transactions">
+            <p>No transactions yet.</p>
+        </div>
+    </section>
+
+    <nav>
+        <button id="home">Home</button>
+        <button id="history">History</button>
+        <button id="reports">Reports</button>
+        <button id="settings">Settings</button>
+    </nav>
+
+    <div id="transactionModal" class="modal">
+
+        <div class="modal-content">
+
+            <h2 id="formTitle">Add Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label>Transaction Type</label>
+                <select id="transactionType">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <label>Amount (₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount"
+                    min="0.01" step="0.01" required>
+
+                <label>Description</label>
+                <input type="text" id="description"
+                    placeholder="Enter description" required>
+
+                <label>Category</label>
+                <select id="category" required></select>
+
+                <label>Payment Method</label>
+                <select id="paymentMethod">
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                    <option>Debit Card</option>
+                    <option>Credit Card</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" id="transactionDate" required>
+
+                <label>Time</label>
+                <input type="time" id="transactionTime" required>
+
+                <button type="submit" class="save-btn">
+                    Save Transaction
+                </button>
+
+                <button type="button" id="cancelForm"
+                    class="cancel-btn">
+                    Cancel
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<!-- Financial Reports -->
+
+<div id="reportsModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Financial Reports</h2>
+
+        <label>Select Period</label>
+
+        <select id="reportPeriod">
+            <option value="all">All Transactions</option>
+            <option value="day">Today</option>
+            <option value="month">This Month</option>
+            <option value="year">This Year</option>
+        </select>
+
+        <div class="report-card">
+            <h3>Expense Categories</h3>
+            <h2 id="reportExpense"></h2>
+            <div id="expenseChart" class="pie-chart"></div>
+            <div id="expenseLegend"></div>
+        </div>
+
+        <div class="report-card">
+            <h3>Income Categories</h3>
+            <h2 id="reportIncome"></h2>
+            <div id="incomeChart" class="pie-chart"></div>
+            <div id="incomeLegend"></div>
+        </div>
+
+       
+<button id="exportPDF" class="save-btn">
+    Export PDF
+</button>
+
+<button id="closeReports" class="cancel-btn">
+    Close Reports
+</button>
+
+
+    </div>
+
+</div>
+
+
+<!-- STEP 13 - Settings -->
+
+<div id="settingsModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Settings</h2>
+
+        <p>Manage your Expenses Draft application</p>
+
+        <div class="settings-card">
+
+            <h3>Backup & Restore</h3>
+
+            <button id="downloadBackup"
+                    class="save-btn">
+                Download Backup
+            </button>
+
+            <p>Save all your transactions in a file.</p>
+
+            <button id="restoreBackup"
+                    class="save-btn">
+                Restore Backup
+            </button>
+
+            <p>Import your previously saved backup.</p>
+
+            <input type="file"
+                   id="backupFile"
+                   accept=".json"
+                   hidden>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h3>Storage Information</h3>
+
+            <p>
+                Total Transactions:
+                <strong id="totalRecords">0</strong>
+            </p>
+
+            <p>
+                Storage Type:
+                <strong>Local Storage</strong>
+            </p>
+
+            <p>
+                Last Backup:
+                <strong id="lastBackup">
+                    Not yet created
+                </strong>
+            </p>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h3>About Application</h3>
+
+            <h4>Expenses Draft</h4>
+
+            <p>Version 1.0.0</p>
+
+            <p>Your Personal Expense Manager</p>
+
+        </div>
+
+        <button id="closeSettings"
+                class="cancel-btn">
+            Close Settings
+        </button>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+    
+
+</body>
+</html>
